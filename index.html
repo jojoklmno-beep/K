@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>توزيع الطحين</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2F0EA;--card:#fff;--ink:#14201F;--mut:#4A5957;--pri:#1F5A54;--soft:#D9E9E4;--acc:#B3602D;--plum:#4A3B7C;--note:#FFE08A;--noteink:#352600;--line:#CBC7BB;--red:#AE3A32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 'Readex Pro',system-ui,'Segoe UI',Tahoma,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px)}
+header{flex:none;background:var(--pri);color:#fff;padding:14px 18px 16px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:20px;font-weight:700}
+header p{margin:0;opacity:.9;font-size:13px}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;width:100%;max-width:640px;padding:12px 14px 2px;margin:0 auto 8px}main::-webkit-scrollbar{display:none}
+section{display:none}section.on{display:block}
+.box,.fam,.merged{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+.box{padding:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:9px 0 4px;font-weight:600}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#F7F6F1;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--pri);background:#fff}
+textarea{min-height:62px;resize:none}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:10px 14px;background:var(--pri);color:#fff;cursor:pointer;font-size:15px}
+.btn.big{width:100%;margin-top:14px;padding:13px;font-size:17px}
+.btn.alt{background:var(--soft);color:var(--pri);border:1px solid #B5D0C9}
+.btn.warn{background:var(--red)}.btn.acc{background:var(--acc)}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.search{position:relative}
+.search input{padding-inline-start:42px;background:#fff;border-color:#B9B5A9}
+.search svg{position:absolute;inset-inline-start:13px;top:12px;width:20px;stroke:var(--mut)}
+.hint{text-align:center;color:var(--mut);padding:28px 10px}.hint b{display:block;font-size:34px}
+.fam{position:relative;overflow:hidden}
+.fam .in{padding:14px}
+.pg{position:absolute;left:0;top:0;background:var(--plum);color:#fff;font-size:22px;font-weight:700;padding:6px 16px 8px;border-radius:0 0 16px 0;min-width:64px;text-align:center;line-height:1.2}
+.pg small{display:block;font-size:10px;font-weight:500;opacity:.85}
+.nm{font-size:19px;font-weight:700;margin:0 0 10px;padding-left:80px;min-height:44px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.kv span{color:var(--mut);font-size:14px}.kv b{font-size:16px;text-align:left}
+.kv b.mb{background:var(--soft);color:var(--pri);padding:1px 14px;border-radius:10px}
+.note{background:var(--note);color:var(--noteink);font-weight:700;border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.chip{display:inline-block;background:var(--soft);color:var(--pri);border-radius:99px;padding:1px 10px;font-size:13px;margin:2px 0 2px 4px;font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts .btn{padding:9px 6px;font-size:14px}
+.sum{background:var(--pri);color:#fff;border-radius:18px;padding:12px 16px;margin-bottom:12px}
+.sum h3{margin:0 0 4px;font-size:14px}
+.sum .kv{border-color:rgba(255,255,255,.35)}.sum .kv span{color:#fff}
+.merged{overflow:hidden}.merged .fam{border:0;border-radius:0;margin:0}
+.merged .fam+.fam{border-top:6px solid var(--bg)}
+.stat{display:flex;align-items:center;gap:14px}
+.stat i{font-style:normal;font-size:28px;background:var(--soft);width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.stat b{font-size:30px;display:block;line-height:1.1}.stat span{color:var(--mut)}
+nav{flex:none;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:0;font:inherit;font-size:12px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:12px}
+nav button svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--pri);background:var(--soft)}
+#dlg{position:fixed;inset:0;background:rgba(15,25,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#dlg.on{display:flex}
+#dlg>div{background:#fff;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+#dlg h2{margin:0 0 4px;font-size:18px}
+.pick{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#F7F6F1;border:1px solid var(--line);margin-top:8px}
+.pick input{width:22px;height:22px;accent-color:var(--pri)}.pick span{flex:1}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 4px}
+.num{font:inherit;font-size:19px;font-weight:700;height:46px;border-radius:14px;border:1.5px solid var(--line);background:#F7F6F1;color:var(--ink);cursor:pointer}
+.num.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chg{display:flex;align-items:center;gap:8px;border-radius:10px;padding:7px 12px;margin:0 0 8px;font-weight:700;font-size:14px}
+.chg.add{background:#D3EBD9;color:#12482A}.chg.del{background:#F6D9D5;color:#6E1D17}
+.clr{border:0;background:0;font:inherit;font-size:12px;color:var(--mut);text-decoration:underline;padding:0 0 6px}
+#ptr{position:fixed;left:50%;top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 3px 10px rgba(20,32,31,.18);display:grid;place-items:center;opacity:0;pointer-events:none;z-index:6;transform:translateY(-60px)}
+#ptr.t{transition:transform .2s,opacity .2s}
+#ptr i{display:block;width:20px;height:20px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--pri)}
+#ptr.spin i{animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">الصفحة الرئيسية</h1><p>توزيع حصة الطحين</p></header>
+<main>
+<section id="home" class="on"><div class="box">
+<label>اسم رب الأسرة</label><input id="n" placeholder="مثال: مهدي صابر">
+<label>عدد أفراد الأسرة</label><input id="m" type="number" inputmode="numeric" min="1" placeholder="4">
+<label>رقم الصفحة</label><input id="p" inputmode="numeric" placeholder="125">
+<label>الملاحظات</label><textarea id="t" placeholder="اختياري"></textarea>
+<button class="btn big" id="add">إضافة عائلة</button></div></section>
+
+<section id="fam">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" placeholder="ابحث عن عائلة..."></div>
+<div class="row" style="margin:10px 0"><button class="btn alt" id="bk">⬇ نسخ احتياطي</button><button class="btn alt" id="rs">⬆ استعادة البيانات</button></div>
+<input type="file" id="rf" accept=".json,application/json" hidden>
+<div id="fr"></div></section>
+
+<section id="srch">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="ابحث بالاسم أو رقم الصفحة..."></div>
+<div id="sr" style="margin-top:14px"></div></section>
+
+<section id="stats">
+<div class="box stat"><i>🏠</i><div><b id="s1">0</b><span>عدد الأسر الكلي</span></div></div>
+<div class="box stat"><i>👨‍👩‍👧‍👦</i><div><b id="s2">0</b><span>عدد أفراد الأسر الكلي</span></div></div></section>
+</main>
+
+<nav id="nav">
+<button data-t="home" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>الرئيسية</button>
+<button data-t="fam"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2 .6 3.5 2.4 3.5 6"/></svg>العوائل</button>
+<button data-t="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>البحث</button>
+<button data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>الإحصائيات</button>
+</nav>
+<div id="dlg"><div id="dc"></div></div><div id="toast"></div><div id="ptr" aria-hidden="true"><i></i></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s),KG=9,PRICE=250,BAG=50,PAGE=30,SKEY='fam',M=$('main');
+const TT={home:'الصفحة الرئيسية',fam:'العوائل',srch:'صفحة البحث',stats:'الإحصائيات'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+let tt;function toast(m,ms=2200){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+const deb=(fn,ms=120)=>{let t;return()=>{clearTimeout(t);t=setTimeout(fn,ms)}};
+
+/* ===== تنظيف وتحقق من السجلات (للتحميل والاستعادة) ===== */
+const ID_OK=/^[A-Za-z0-9_-]{1,40}$/;
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function cleanAll(arr){const used=new Set(),out=[],orig=[];let skipped=0;
+for(const f of arr){if(!f||typeof f!=='object'||Array.isArray(f)){skipped++;continue}
+const o=String(f.id??'');let id=o;if(!ID_OK.test(id)||used.has(id)){do{id=rid()}while(used.has(id))}used.add(id);orig.push(o);
+const mem=Math.max(0,Math.floor(+f.members)||0);
+out.push({...f,id,name:String(f.name??''),members:mem,base:mem,page:String(f.page??''),notes:String(f.notes??''),
+links:Array.isArray(f.links)?f.links.map(String):[],
+changes:Array.isArray(f.changes)?f.changes.filter(c=>c&&(c.t==='add'||c.t==='del')&&Math.floor(+c.n)>0).map(c=>({t:c.t,n:Math.floor(+c.n)})):[]})}
+const ids=new Set(out.map(f=>f.id));
+out.forEach((f,k)=>{f.links=[...new Set(f.links)].filter(i=>i!==f.id&&i!==orig[k]&&ids.has(i))});
+return{list:out,skipped}}
+
+/* ===== طبقة التخزين ===== */
+let DB=[],unsaved=false,lastRaw=null,ver=0;
+function load(){let raw;try{raw=localStorage.getItem(SKEY)}catch(e){return{ok:false,err:'read'}}
+if(raw===null)return{ok:true,list:[],raw:null};
+try{const j=JSON.parse(raw);if(!Array.isArray(j))throw 0;return{ok:true,list:cleanAll(j).list,raw}}catch(e){return{ok:false,err:'parse',raw}}}
+function save(quiet){ver++;try{const s=JSON.stringify(DB);localStorage.setItem(SKEY,s);lastRaw=s;unsaved=false;return true}
+catch(e){unsaved=true;if(!quiet)toast(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)?'⚠️ المساحة ممتلئة — لم تُحفظ التغييرات. أنشئ نسخة احتياطية الآن':'⚠️ تعذّر حفظ التغييرات في التخزين المحلي',6000);return false}}
+{const r=load();if(r.ok){DB=r.list;lastRaw=r.raw}
+else if(r.err==='parse'){try{localStorage.setItem('fam_corrupt',r.raw)}catch(e){}setTimeout(()=>toast('⚠️ بيانات التخزين تالفة — حُفظت نسخة منها للإنقاذ',6000),300)}
+else setTimeout(()=>toast('⚠️ تعذّرت قراءة التخزين المحلي',6000),300)}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&unsaved)save(true)});
+
+/* ===== فهرس سريع: المعرّف ← السجل، الترتيب، والجوار ===== */
+let IX={v:-1};
+function ix(){if(IX.v===ver)return IX;const by=new Map(),pos=new Map(),adj=new Map();
+DB.forEach((f,i)=>{by.set(f.id,f);pos.set(f.id,i);adj.set(f.id,new Set())});
+for(const f of DB)for(const l of f.links)if(l!==f.id&&by.has(l)){adj.get(f.id).add(l);adj.get(l).add(f.id)}
+return IX={v:ver,by,pos,adj}}
+const get=id=>ix().by.get(id),pos=f=>ix().pos.get(f.id);
+const uid=()=>{let i;do{i=rid()}while(ix().by.has(i));return i};
+const KC=new WeakMap();
+function key(f){let c=KC.get(f);if(!c||c.a!==f.name||c.b!==f.page){c={a:f.name,b:f.page,n:norm(f.name),p:norm(f.page)};KC.set(f,c)}return c}
+const find=q=>{q=norm(q);if(!q)return[];return DB.filter(f=>{const k=key(f);return k.n.includes(q)||k.p.includes(q)})};
+function group(f){const{by,adj}=ix(),s=new Set([f.id]),st=[f.id];
+while(st.length){const x=st.pop();for(const y of adj.get(x)||[])if(!s.has(y)){s.add(y);st.push(y)}}
+return[...s].map(i=>by.get(i)).sort((a,b)=>b.links.length-a.links.length||pos(a)-pos(b))}
+
+const fmtShare=b=>{const k=b*KG;return k>=BAG?`${Math.floor(k/BAG)} كيس`+(k%BAG?` و ${k%BAG} كيلو`:''):`${k} كيلو`};
+const fmtMoney=b=>(b*PRICE).toLocaleString('en-US')+' د.ع';
+/* زر الرجوع في أندرويد يغلق النافذة المفتوحة بدل الخروج من التطبيق */
+let mo=false,skip=0;
+function modal(h){$('#dc').innerHTML=h;$('#dlg').classList.add('on');if(!mo){mo=true;try{history.pushState({m:1},'')}catch(e){}}}
+function closeM(){$('#dlg').classList.remove('on');if(mo){mo=false;skip++;try{history.back()}catch(e){skip--}}}
+window.addEventListener('popstate',()=>{if(skip){skip--;return}if(mo){mo=false;$('#dlg').classList.remove('on')}});
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')closeM()};
+
+/* ===== العرض ===== */
+function card(f,full){
+const ln=full?f.links.map(get).filter(Boolean).sort((a,b)=>pos(a)-pos(b)).map(x=>`<span class="chip">${esc(x.name)}</span>`).join(''):'';
+return `<div class="fam"><div class="pg"><small>صفحة</small>${esc(f.page)}</div><div class="in">
+<div class="nm">${esc(f.name)}</div>
+${!full&&(f.changes||[]).length?`${f.changes.map(c=>`<div class="chg ${c.t}">${c.t==='add'?'➕ تم إضافة':'➖ تم حذف'} ${c.n} ${c.n>2&&c.n<11?'أفراد':'فرد'}</div>`).join('')}<button class="clr" data-a="clr" data-id="${esc(f.id)}">مسح الإشعارات</button>`:''}
+${f.notes?`<div class="note">${esc(f.notes)}</div>`:''}
+<div class="kv"><span>عدد أفراد الأسرة</span><b class="mb">${f.members}</b></div>
+<div class="kv"><span>حصة الطحين</span><b>${fmtShare(f.members)}</b></div>
+<div class="kv"><span>المبلغ المستحق</span><b>${fmtMoney(f.members)}</b></div>
+${full&&ln?`<div class="kv"><span>العوائل المرتبطة</span><div>${ln}</div></div>`:''}
+${full?`<div class="acts"><button class="btn alt" data-a="edit" data-id="${esc(f.id)}">✏️ تعديل التفاصيل</button><button class="btn alt" data-a="vars" data-id="${esc(f.id)}">± المتغيرات</button><button class="btn acc" data-a="link" data-id="${esc(f.id)}">🔗 ربط العوائل</button><button class="btn warn" data-a="del" data-id="${esc(f.id)}">🗑 حذف العائلة</button></div>`:''}
+</div></div>`}
+const LIM={fam:PAGE,srch:PAGE};
+const more=(p,n)=>`<button class="btn alt big" data-a="more" data-p="${p}">عرض المزيد (${n})</button>`;
+const keepScroll=fn=>{const t=M.scrollTop;fn();M.scrollTop=t};
+
+function renderFam(){const v=$('#fq').value,r=find(v);let h;
+if(!v.trim())h='<div class="hint"><b>🔍</b>اكتب اسم العائلة لتظهر بطاقتها</div>';
+else if(!r.length)h='<div class="hint">لا توجد نتائج</div>';
+else{h=r.slice(0,LIM.fam).map(f=>card(f,1)).join('');if(r.length>LIM.fam)h+=more('fam',r.length-LIM.fam)}
+keepScroll(()=>{$('#fr').innerHTML=h})}
+function renderSrch(){const q=$('#sq').value,r=find(q);let h='';
+if(!q.trim())h='<div class="hint"><b>🌾</b>اكتب اسم العائلة أو رقم الصفحة</div>';
+else if(!r.length)h='<div class="hint">لا توجد نتائج</div>';
+else{const seen=new Set(),gs=[];
+for(const f of r){if(seen.has(f.id))continue;const g=group(f);g.forEach(x=>seen.add(x.id));gs.push(g)}
+for(const g of gs.slice(0,LIM.srch)){
+if(g.length>1){const b=g.reduce((s,x)=>s+x.members,0),mm=g.reduce((s,x)=>s+x.members,0);
+h+=`<div class="sum"><h3>الإجمالي للعوائل المرتبطة</h3><div class="kv"><span>عدد أفراد الأسر الكلي</span><b>${mm}</b></div><div class="kv"><span>حصة الطحين الكلية</span><b>${fmtShare(b)}</b></div><div class="kv"><span>مجموع المبلغ</span><b>${fmtMoney(b)}</b></div></div><div class="merged">${g.map(x=>card(x,0)).join('')}</div>`}
+else h+=card(g[0],0)}
+if(gs.length>LIM.srch)h+=more('srch',gs.length-LIM.srch)}
+keepScroll(()=>{$('#sr').innerHTML=h})}
+function renderStats(){$('#s1').textContent=DB.length;$('#s2').textContent=DB.reduce((s,f)=>s+f.members,0)}
+
+/* رسم الصفحة الحالية فقط، والباقي يُرسم عند فتحه */
+let cur='home';const dirty=new Set(),R={home(){},fam:renderFam,srch:renderSrch,stats:renderStats},SC={};
+const draw=p=>{if(dirty.delete(p))R[p]()};
+function refresh(){['fam','srch','stats'].forEach(p=>{dirty.add(p);draw(p)})}
+
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+SC[cur]=M.scrollTop;cur=b.dataset.t;
+document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+cur).classList.add('on');$('#ttl').textContent=TT[cur];
+['fam','srch','stats'].forEach(p=>dirty.add(p));draw(cur);M.scrollTop=SC[cur]||0};
+$('#fq').oninput=deb(()=>{LIM.fam=PAGE;renderFam()});$('#sq').oninput=deb(()=>{LIM.srch=PAGE;renderSrch()});
+
+/* ===== إضافة ===== */
+$('#add').onclick=()=>{const name=$('#n').value.trim(),m=parseInt($('#m').value),p=$('#p').value.trim();
+if(!name||!(m>0)||!p)return toast('أكمل الاسم والعدد ورقم الصفحة');
+DB.push({id:uid(),name,members:m,base:m,page:p,notes:$('#t').value.trim(),links:[],changes:[]});
+const ok=save();['n','m','p','t'].forEach(i=>$('#'+i).value='');if(ok)toast('تمت إضافة العائلة ✓');refresh()};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+try{if(b.dataset.a==='more'){const p=b.dataset.p;LIM[p]+=PAGE;(p==='fam'?renderFam:renderSrch)();return}
+const f=get(b.dataset.id);if(!f)return;
+({clr:()=>{f.changes=[];save();refresh()},edit:()=>editM(f),vars:()=>varsM(f),del:()=>delM(f),link:()=>linkM(f)})[b.dataset.a]()}
+catch(x){toast('حدث خطأ غير متوقع — لم تتأثر البيانات',4000)}});
+
+function editM(f){modal(`<h2>تعديل التفاصيل</h2><label>اسم رب الأسرة</label><input id="e1" value="${esc(f.name)}"><label>عدد أفراد الأسرة</label><input id="e2" type="number" inputmode="numeric" value="${f.members}"><label>رقم الصفحة</label><input id="e3" value="${esc(f.page)}"><label>الملاحظات</label><textarea id="e4">${esc(f.notes)}</textarea><div class="row" style="margin-top:16px"><button class="btn" id="ok">حفظ</button><button class="btn alt" onclick="closeM()">إلغاء</button></div>`);
+$('#ok').onclick=()=>{const n=$('#e1').value.trim(),m=parseInt($('#e2').value);if(!n||!(m>=0))return toast('تحقق من البيانات');
+Object.assign(f,{name:n,members:m,base:m,page:$('#e3').value.trim(),notes:$('#e4').value.trim()});const ok=save();closeM();refresh();if(ok)toast('تم الحفظ ✓')}}
+
+function varsM(f){let n=1;
+const draw=()=>{$('#vv').innerHTML=`<div class="kv"><span>عدد الأفراد</span><b class="mb">${f.members}</b></div><div class="kv"><span>حصة الطحين</span><b>${fmtShare(f.members)}</b></div><div class="kv"><span>المبلغ المستحق</span><b>${fmtMoney(f.members)}</b></div>`};
+modal(`<h2>المتغيرات — ${esc(f.name)}</h2><div id="vv"></div><label>اختر عدد الأفراد</label><div class="nums" id="nm">${Array.from({length:10},(_,i)=>`<button class="num${i?'':' on'}" data-n="${i+1}">${i+1}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="va">+ إضافة فرد</button><button class="btn warn" id="vd">− حذف فرد</button></div><button class="btn alt big" style="margin-top:10px" onclick="closeM()">إغلاق</button>`);draw();
+$('#nm').onclick=e=>{const b=e.target.closest('.num');if(!b)return;n=+b.dataset.n;document.querySelectorAll('.num').forEach(x=>x.classList.toggle('on',x===b))};
+const ap=s=>{const old=f.members,nm=Math.max(0,old+s*n),d=nm-old;if(!d)return toast('لا يمكن الحذف أكثر من العدد الحالي');
+f.members=nm;f.base=nm;(f.changes=f.changes||[]).push({t:d>0?'add':'del',n:Math.abs(d)});const ok=save();draw();refresh();if(ok)toast(d>0?`تمت إضافة ${d} ✓`:`تم حذف ${-d} ✓`)};
+$('#va').onclick=()=>ap(1);$('#vd').onclick=()=>ap(-1)}
+
+function delM(f){modal(`<h2>⚠️ تحذير</h2><p>هل تود بالفعل حذف عائلة «${esc(f.name)}» بالكامل؟ لا يمكن التراجع.</p><div class="row"><button class="btn warn" id="ok">نعم</button><button class="btn alt" onclick="closeM()">إلغاء</button></div>`);
+$('#ok').onclick=()=>{DB=DB.filter(x=>x.id!==f.id);DB.forEach(x=>{if(x.links.includes(f.id))x.links=x.links.filter(i=>i!==f.id)});const ok=save();closeM();refresh();if(ok)toast('تم الحذف')}}
+
+function linkM(f){const sel=new Set(f.links),CAP=40;
+modal(`<h2>ربط العوائل — ${esc(f.name)}</h2><input id="lq" placeholder="ابحث عن العائلة المراد ربطها..."><div id="ll"></div><div class="row" style="margin-top:16px"><button class="btn" id="ok">حفظ المعلومات</button><button class="btn alt" onclick="closeM()">إلغاء</button></div>`);
+const draw=()=>{const rs=find($('#lq').value).filter(x=>x.id!==f.id&&!sel.has(x.id)),ids=[...sel,...rs.slice(0,CAP).map(x=>x.id)].filter(i=>i!==f.id);
+$('#ll').innerHTML=ids.map(get).filter(Boolean).map(x=>`<label class="pick"><input type="checkbox" value="${esc(x.id)}" ${sel.has(x.id)?'checked':''}><span>${esc(x.name)}</span><small>${esc(x.page)}</small></label>`).join('')+(rs.length>CAP?`<div class="hint">و ${rs.length-CAP} نتيجة أخرى — دقّق البحث</div>`:'')||'<div class="hint">ابحث لتظهر العوائل</div>'};
+draw();$('#lq').oninput=deb(draw,100);
+$('#ll').onchange=e=>{e.target.checked?sel.add(e.target.value):sel.delete(e.target.value)};
+$('#ok').onclick=()=>{f.links=[...sel].filter(i=>get(i));const ok=save();closeM();refresh();if(ok)toast('تم الربط ✓')}}
+
+/* ===== النسخ الاحتياطي والاستعادة ===== */
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16)};
+const tot=a=>a.reduce((s,f)=>s+(+f.members||0),0);
+const p2=n=>String(n).padStart(2,'0');
+const stamp=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}-${p2(d.getSeconds())}`;
+const fdt=iso=>{try{const d=new Date(iso);return isNaN(d)?'':`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`}catch(e){return''}};
+let io=false,lastBk='',bkN=0;
+/* يتأكد أن ما في التخزين مطابق لما في الذاكرة قبل أخذ النسخة */
+function flush(){try{const want=JSON.stringify(DB);if(!unsaved&&localStorage.getItem(SKEY)===want)return true;return save(true)&&localStorage.getItem(SKEY)===want}catch(e){return false}}
+
+$('#bk').onclick=async()=>{if(io)return;if(!DB.length)return toast('لا توجد بيانات');io=true;
+try{
+const synced=flush();                                   /* 1) تثبيت آخر تعديل في التخزين */
+const famStr=JSON.stringify(DB),now=new Date();         /* 2) لقطة فورية متزامنة: لا يمكن لأي تعديل لاحق أن يتسلل إليها */
+const meta={app:'flour-families',version:1,exportedAt:now.toISOString(),count:DB.length,totalMembers:tot(DB),checksum:fnv(famStr)};
+const data=JSON.stringify({...meta,families:JSON.parse(famStr)},null,2);
+const chk=JSON.parse(data);                             /* 3) فحص ذاتي للملف قبل الكتابة */
+if(chk.families.length!==meta.count||fnv(JSON.stringify(chk.families))!==meta.checksum||tot(chk.families)!==meta.totalMembers)throw new Error('self');
+const st=stamp(now);if(st===lastBk)bkN++;else{bkN=0;lastBk=st}const name=`families-${st}${bkN?'-'+(bkN+1):''}.json`;
+const C=window.Capacitor,info=`${meta.count} عائلة / ${meta.totalMembers} فرد`,warn=synced?'':' — تنبيه: تعذّر تثبيت البيانات في التخزين المحلي';
+if(C&&C.isNativePlatform&&C.isNativePlatform()){
+const{Filesystem,Share}=C.Plugins,r=await Filesystem.writeFile({path:name,data,directory:'CACHE',encoding:'utf8'});
+const rb=await Filesystem.readFile({path:name,directory:'CACHE',encoding:'utf8'});   /* 4) قراءة الملف المكتوب ومطابقته حرفياً */
+if(!rb||rb.data!==data)throw new Error('verify');
+await Share.share({title:name,url:r.uri,dialogTitle:'احفظ النسخة الاحتياطية'});
+toast(`✓ تم إنشاء النسخة والتحقق منها: ${info}${warn}`,5000);return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+toast(`✓ تم تجهيز الملف: ${info}${warn}`,5000)}
+catch(e){toast('⚠️ فشل إنشاء النسخة الاحتياطية — لا تعتمد على هذا الملف. حاول مرة أخرى',6000)}
+finally{io=false}};
+
+$('#rs').onclick=()=>{if(!io)$('#rf').click()};
+$('#rf').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||io)return;io=true;
+try{
+if(file.size>30*1024*1024)throw new Error('big');
+const txt=await file.text();                             /* قراءة الملف بالكامل أولاً */
+let j;try{j=JSON.parse(txt)}catch(x){throw new Error('bad')}
+const a=Array.isArray(j)?j:j.families;if(!Array.isArray(a))throw new Error('bad');
+if(!Array.isArray(j)&&((j.checksum!==undefined&&fnv(JSON.stringify(a))!==j.checksum)||(j.count!==undefined&&j.count!==a.length)))
+return toast('⚠️ الملف تالف أو معدَّل — لم تتغير بياناتك',5000);
+const{list,skipped}=cleanAll(a);if(a.length&&!list.length)throw new Error('bad');
+if(!Array.isArray(j)&&j.totalMembers!==undefined&&tot(list)!==j.totalMembers&&!skipped)return toast('⚠️ مجموع الأفراد في الملف لا يطابق محتواه — لم تتغير بياناتك',5000);
+const sm=new Map();a.forEach(f=>{if(f&&typeof f==='object'&&!Array.isArray(f)&&ID_OK.test(String(f.id))&&!sm.has(String(f.id)))sm.set(String(f.id),Math.max(0,Math.floor(+f.members)||0))});
+const when=!Array.isArray(j)&&j.exportedAt?fdt(j.exportedAt):'';
+modal(`<h2>استعادة البيانات</h2><p>ملف النسخة: ${list.length} عائلة / ${tot(list)} فرد${when?` — تاريخ النسخة ${esc(when)}`:''}.${skipped?` (تم تجاهل ${skipped} سجل غير صالح)`:''}</p><p>البيانات الحالية: ${DB.length} عائلة / ${tot(DB)} فرد، وسيتم استبدالها بالكامل.</p><div class="row"><button class="btn" id="ok">استعادة</button><button class="btn alt" onclick="closeM()">إلغاء</button></div>`);
+$('#ok').onclick=()=>{if(io)return;io=true;
+const prev=DB,prevRaw=lastRaw,pu=unsaved;let err=null;
+try{DB=list;if(!save(true))throw new Error('save');
+const raw=localStorage.getItem(SKEY);                    /* تحقق بعد الكتابة: قراءة التخزين ومقارنته بالنسخة */
+if(raw!==JSON.stringify(list))throw new Error('verify');
+const back=JSON.parse(raw);
+if(back.length!==list.length)throw new Error('count');
+for(let i=0;i<back.length;i++){const f=back[i];if(f.id!==list[i].id||f.members!==list[i].members||(sm.has(f.id)&&sm.get(f.id)!==f.members))throw new Error('member')}
+if(tot(back)!==tot(list))throw new Error('sum')}
+catch(x){err=x}
+if(err){                                                 /* تراجع كامل: لا يتغير شيء */
+DB=prev;ver++;let ok2=true;try{localStorage.setItem(SKEY,prevRaw!==null?prevRaw:'[]');lastRaw=prevRaw!==null?prevRaw:'[]';unsaved=pu}catch(y){ok2=false;unsaved=true}
+closeM();refresh();io=false;
+return toast(ok2?'⚠️ تعذّرت الاستعادة ولم تتغير بياناتك (تم التراجع). المساحة قد تكون ممتلئة':'⚠️ تعذّرت الاستعادة وتعذّر إعادة التخزين — بياناتك ما زالت في التطبيق، أنشئ نسخة احتياطية الآن',7000)}
+closeM();refresh();io=false;toast(`✓ تمت الاستعادة والتحقق: ${list.length} عائلة / ${tot(list)} فرد`,5000)}}
+catch(x){toast('الملف غير صالح')}
+finally{io=false}};
+
+/* ===== التحديث بالسحب للأسفل (للصفحة الحالية فقط) ===== */
+const ptr=$('#ptr'),TH=50,MAXP=96;let busy=false,pull=null;
+function ptrShow(d,spin){ptr.style.top=$('header').getBoundingClientRect().bottom+'px';ptr.style.opacity=spin?1:Math.min(1,d/TH);
+ptr.style.transform=`translateY(${d-48}px)`;ptr.firstChild.style.transform=spin?'':`rotate(${d*5}deg)`}
+function ptrHide(){ptr.classList.add('t');ptr.classList.remove('spin');ptr.style.opacity=0;ptr.style.transform='translateY(-60px)';}
+function inner(el){for(;el&&el!==M;el=el.parentElement){if(el.hasAttribute&&el.hasAttribute('data-noptr'))return true;
+const o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1)return true}return false}
+M.addEventListener('touchstart',e=>{pull=null;if(busy||e.touches.length!==1||$('#dlg').classList.contains('on')||M.scrollTop>0||inner(e.target))return;
+const t=e.touches[0];pull={x:t.clientX,y:t.clientY,d:0,on:false}},{passive:true});
+M.addEventListener('touchmove',e=>{if(!pull)return;const t=e.touches[0],dy=t.clientY-pull.y,dx=t.clientX-pull.x;
+if(!pull.on){if(M.scrollTop>0||dy<0||(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>10)){pull=null;return}if(dy<10)return;pull.on=true;ptr.classList.remove('t')}
+if(dy<=0){pull=null;ptrHide();return}
+if(e.cancelable)e.preventDefault();pull.d=Math.min(MAXP,(dy-8)*.55);ptrShow(pull.d,false)},{passive:false});
+const end=()=>{if(!pull)return;const p=pull;pull=null;if(p.on&&p.d>=TH)runRefresh();else if(p.on)ptrHide()};
+M.addEventListener('touchend',end);M.addEventListener('touchcancel',()=>{if(pull&&pull.on)ptrHide();pull=null});
+
+function doRefresh(){const sy=M.scrollTop;
+if(unsaved){const ok=save(true);refresh();M.scrollTop=sy;return ok?'تم حفظ التغييرات المعلّقة وتحديث الصفحة':'⚠️ المساحة ممتلئة — التغييرات غير محفوظة، أنشئ نسخة احتياطية'}
+const r=load();let msg='البيانات محدّثة';
+if(!r.ok)msg='تعذّرت قراءة التخزين — بقيت البيانات الحالية';
+else if(r.raw===null||(!r.list.length&&DB.length)){if(DB.length)save(true)}   /* لا نستبدل بيانات موجودة بقائمة فارغة */
+else if(r.raw!==lastRaw){DB=r.list;lastRaw=r.raw;ver++;msg='تم التحديث ✓'}
+refresh();M.scrollTop=sy;return msg}
+async function runRefresh(){if(busy)return;busy=true;ptr.classList.remove('t');ptr.classList.add('spin');ptrShow(44,true);
+const t0=Date.now();let msg;
+try{await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));msg=doRefresh()}
+catch(e){msg='تعذّر التحديث — بقيت البيانات كما هي';try{refresh()}catch(_){}}
+const w=500-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));
+ptrHide();busy=false;toast(msg,1800)}
+
+refresh();
+</script>
+</body>
+</html>
